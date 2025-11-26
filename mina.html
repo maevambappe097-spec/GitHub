@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mina Bella | Network & Security Specialist</title>
+    <style>
+        /* CSS Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        /* Pink color palette */
+        :root {
+            --pink-light: #ffd6e7;
+            --pink-medium: #ff9ec5;
+            --pink-dark: #ff6ba3;
+            --pink-accent: #ff3d8a;
+            --text-dark: #5a2d40;
+        }
+
+        body {
+            background-color: var(--pink-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--pink-medium), var(--pink-dark));
+            padding: 2rem 0;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(255, 105, 180, 0.2);
+        }
+
+        .profile-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .profile-pic {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 5px solid white;
+            box-shadow: 0 0 20px rgba(255, 105, 180, 0.4);
+            background-color: var(--pink-accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2.5rem;
+            font-weight: bold;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            color: white;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.2);
+        }
+
+        .tagline {
+            font-size: 1.2rem;
+            color: white;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Navigation */
+        nav {
+            background-color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(255, 105, 180, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-links {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            background-color: var(--pink-light);
+            color: var(--pink-accent);
+        }
+
+        /* Section Styles */
+        section {
+            padding: 4rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h2 {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            color: var(--pink-accent);
+            text-align: center;
+            position: relative;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--pink-medium);
+        }
+
+        h3 {
+            color: var(--pink-accent);
+            margin-bottom: 1rem;
+        }
+
+        /* About Section */
+        .about-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .about-text {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .education-details {
+            margin-top: 1.5rem;
+            padding: 1.5rem;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(255, 105, 180, 0.1);
+        }
+
+        .education-details h3 {
+            color: var(--pink-accent);
+        }
+
+        .about-image {
+            flex: 1;
+            min-width: 300px;
+            text-align: center;
+        }
+
+        .about-image-placeholder {
+            height: 300px;
+            background: linear-gradient(135deg, var(--pink-medium), var(--pink-dark));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            font-weight: bold;
+            box-shadow: 0 10px 20px rgba(255, 105, 180, 0.2);
+        }
+
+        /* Skills Section */
+        .skills-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            justify-content: center;
+        }
+
+        .skill-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(255, 105, 180, 0.1);
+            text-align: center;
+            flex: 1;
+            min-width: 200px;
+            max-width: 250px;
+            transition: transform 0.3s ease;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .skill-title {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--pink-accent);
+        }
+
+        /* Projects Section */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .project-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(255, 105, 180, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .project-image {
+            height: 200px;
+            background: linear-gradient(135deg, var(--pink-medium), var(--pink-dark));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        .project-content {
+            padding: 1.5rem;
+        }
+
+        .project-title {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: var(--pink-accent);
+        }
+
+        /* Certifications Section */
+        .certifications-list {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(255, 105, 180, 0.1);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .certification-item {
+            margin-bottom: 1.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid var(--pink-light);
+        }
+
+        .certification-item:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+
+        /* Contact Section */
+        .contact-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        .contact-info {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .contact-form {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-detail {
+            margin-left: 1rem;
+        }
+
+        .contact-detail h3 {
+            color: var(--pink-accent);
+            margin-bottom: 0.3rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid var(--pink-medium);
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        button {
+            background: linear-gradient(to right, var(--pink-medium), var(--pink-accent));
+            color: white;
+            border: none;
+            padding: 0.8rem 2rem;
+            border-radius: 25px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(255, 105, 180, 0.3);
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, var(--pink-medium), var(--pink-dark));
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 2rem;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .social-link {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            transition: transform 0.3s ease;
+        }
+
+        .social-link:hover {
+            transform: translateY(-5px);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links {
+                flex-direction: column;
+                align-items: center;
+                gap: 0.5rem;
+            }
+            
+            section {
+                padding: 2rem 1rem;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <header>
+        <div class="profile-container">
+            <div class="profile-pic">MB</div>
+            <h1>Mina Bella</h1>
+            <p class="tagline">HND Year 2 Network & Security Student | Aspiring Cybersecurity Specialist</p>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav>
+        <ul class="nav-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#certifications">Certifications</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- About Section -->
+    <section id="about">
+        <h2>About Me</h2>
+        <div class="about-content">
+            <div class="about-text">
+                <p>Hello! I'm Mina Bella, a dedicated HND Year 2 student specializing in Network and Security. My passion lies in protecting digital infrastructure and ensuring data security in an increasingly connected world.</p>
+                <br>
+                <p>Through my coursework and practical projects, I've developed a strong foundation in network architecture, cybersecurity principles, and vulnerability assessment. I'm particularly interested in ethical hacking, network defense strategies, and emerging security technologies.</p>
+                <br>
+                <p>I believe that effective security requires both technical expertise and creative problem-solving skills. My goal is to contribute to making digital spaces safer for everyone.</p>
+                
+                <div class="education-details">
+                    <h3>Education</h3>
+                    <p><strong>HND in Network and Security</strong> (Year 2)</p>
+                    <p>Expected Graduation: June 2024</p>
+                    <p>Key Focus Areas: Network Infrastructure, Cybersecurity, Ethical Hacking, Digital Forensics</p>
+                </div>
+            </div>
+            <div class="about-image">
+                <div class="about-image-placeholder">
+                    Network Security Visualization
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills">
+        <h2>Technical Skills</h2>
+        <div class="skills-container">
+            <div class="skill-card">
+                <h3 class="skill-title">Network Security</h3>
+                <p>Firewall configuration, IDS/IPS, VPN setup, and network monitoring</p>
+            </div>
+            <div class="skill-card">
+                <h3 class="skill-title">Cybersecurity</h3>
+                <p>Vulnerability assessment, penetration testing, security protocols</p>
+            </div>
+            <div class="skill-card">
+                <h3 class="skill-title">Network Administration</h3>
+                <p>Router and switch configuration, TCP/IP, DNS, DHCP management</p>
+            </div>
+            <div class="skill-card">
+                <h3 class="skill-title">Security Tools</h3>
+                <p>Wireshark, Nmap, Metasploit, Nessus, and various security frameworks</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects">
+        <h2>Academic Projects</h2>
+        <div class="projects-grid">
+            <div class="project-card">
+                <div class="project-image">
+                    Network Vulnerability Assessment
+                </div>
+                <div class="project-content">
+                    <h3 class="project-title">Network Vulnerability Assessment</h3>
+                    <p>Conducted a comprehensive vulnerability assessment of a simulated corporate network, identifying security weaknesses and providing remediation strategies.</p>
+                </div>
+            </div>
+            <div class="project-card">
+                <div class="project-image">
+                    Firewall Implementation
+                </div>
+                <div class="project-content">
+                    <h3 class="project-title">Firewall Implementation</h3>
+                    <p>Designed and implemented a firewall solution for a small business network, including rule configuration and security policy development.</p>
+                </div>
+            </div>
+            <div class="project-card">
+                <div class="project-image">
+                    Penetration Testing
+                </div>
+                <div class="project-content">
+                    <h3 class="project-title">Penetration Testing</h3>
+                    <p>Performed authorized penetration testing on a test network, documenting vulnerabilities and providing security improvement recommendations.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Certifications Section -->
+    <section id="certifications">
+        <h2>Certifications & Training</h2>
+        <div class="certifications-list">
+            <div class="certification-item">
+                <h3>CompTIA Security+ (In Progress)</h3>
+                <p>Currently preparing for the Security+ certification exam</p>
+            </div>
+            <div class="certification-item">
+                <h3>Cisco CCNA Introduction</h3>
+                <p>Completed introductory coursework in Cisco networking fundamentals</p>
+            </div>
+            <div class="certification-item">
+                <h3>Ethical Hacking Fundamentals</h3>
+                <p>Completed academic training in ethical hacking principles and methodologies</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <h2>Get In Touch</h2>
+        <div class="contact-container">
+            <div class="contact-info">
+                <div class="contact-item">
+                    <div class="contact-detail">
+                        <h3>Email</h3>
+                        <p>mina.bella@example.com</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-detail">
+                        <h3>Education</h3>
+                        <p>HND Network and Security (Year 2)</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-detail">
+                        <h3>Career Interests</h3>
+                        <p>Network Security, Cybersecurity Analysis, Ethical Hacking</p>
+                    </div>
+                </div>
+            </div>
+            <div class="contact-form">
+                <form id="contactForm">
+                    <div class="form-group">
+                        <input type="text" placeholder="Your Name" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" placeholder="Your Email" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" placeholder="Subject" required>
+                    </div>
+                    <div class="form-group">
+                        <textarea rows="5" placeholder="Your Message" required></textarea>
+                    </div>
+                    <button type="submit">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2023 Mina Bella | HND Network and Security Student</p>
+        <div class="social-links">
+            <a href="#" class="social-link">LinkedIn</a>
+            <a href="#" class="social-link">GitHub</a>
+            <a href="#" class="social-link">Academic Portfolio</a>
+        </div>
+    </footer>
+
+    <script>
+        // Simple form submission handler
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for your message! I will respond as soon as possible.');
+            this.reset();
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
